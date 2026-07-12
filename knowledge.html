@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knowledge Base — Raviteja Gubbala</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand"><span class="badge">RG</span> Raviteja Gubbala</a>
+    <nav class="links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="journey.html" class="nav-link">Journey</a>
+      <a href="experience.html" class="nav-link">Experience</a>
+      <a href="projects.html" class="nav-link">Projects</a>
+      <a href="journal.html" class="nav-link">Journal</a>
+      <a href="incidents.html" class="nav-link">Incidents</a>
+      <a href="knowledge.html" class="nav-link active">Knowledge Base</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn primary" href="Raviteja_Gubbala_Resume.pdf" download>Resume</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="journey.html">Journey</a>
+    <a href="experience.html">Experience</a>
+    <a href="projects.html">Projects</a>
+    <a href="journal.html">Engineering Journal</a>
+    <a href="incidents.html">Incident Library</a>
+    <a href="knowledge.html" class="active">Knowledge Base</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</header>
+
+<div class="page-header">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="index.html">Home</a> / Knowledge Base</div>
+    <h1>Reference notes</h1>
+    <p>A working reference, expanded as new scenarios come up.</p>
+  </div>
+</div>
+
+<section class="section-pad">
+  <div class="wrap">
+    <div class="kb-grid reveal">
+      <div class="kb-card">
+        <h5><span class="ico">PS</span> PowerShell cheatsheet</h5>
+        <div class="kb-snippet">Connect-MgGraph -Scopes "User.Read.All"</div>
+        <div class="kb-snippet">Get-MgUser -UserId user@domain.com</div>
+        <div class="kb-snippet"><span class="cmt"># Revoke all sessions</span></div>
+        <div class="kb-snippet">Revoke-MgUserSignInSession -UserId $id</div>
+      </div>
+      <div class="kb-card">
+        <h5><span class="ico">WIN</span> Windows commands</h5>
+        <div class="kb-snippet">gpupdate /force</div>
+        <div class="kb-snippet">dsregcmd /status</div>
+        <div class="kb-snippet">nslookup domain.onmicrosoft.com</div>
+        <div class="kb-snippet">ipconfig /flushdns</div>
+      </div>
+      <div class="kb-card">
+        <h5><span class="ico">IN</span> Intune notes</h5>
+        <div class="kb-snippet"><span class="cmt"># Enrollment</span> Autopilot profile → ESP → Compliance</div>
+        <div class="kb-snippet"><span class="cmt"># Common blocker</span> Hardware hash not uploaded</div>
+      </div>
+      <div class="kb-card">
+        <h5><span class="ico">AD</span> Active Directory notes</h5>
+        <div class="kb-snippet">Get-ADUser -Identity user -Properties *</div>
+        <div class="kb-snippet">Unlock-ADAccount -Identity user</div>
+      </div>
+      <div class="kb-card">
+        <h5><span class="ico">NW</span> Networking</h5>
+        <div class="kb-snippet"><span class="cmt"># Check</span> Split-tunnel vs full-tunnel routing</div>
+        <div class="kb-snippet">tracert internal-resource.domain.com</div>
+      </div>
+      <div class="kb-card">
+        <h5><span class="ico">SEC</span> Security & identity</h5>
+        <div class="kb-snippet"><span class="cmt"># Conditional Access</span> Block wins over Grant</div>
+        <div class="kb-snippet"><span class="cmt"># MFA</span> Check per-user vs Conditional Access-based</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-tag">Learning Roadmap</span>
+      <h2 class="section-title">What I'm building toward</h2>
+      <p class="section-desc">Enterprise security engineering, on purpose.</p>
+    </div>
+    <div class="roadmap reveal">
+      <div class="road-item done">
+        <div class="status">Completed</div>
+        <h5>Cybersecurity & SOC training — ER Segment Solutions</h5>
+        <p>100+ hours hands-on: web application security testing, vulnerability assessment, security monitoring, incident investigation, and network analysis.</p>
+      </div>
+      <div class="road-item done">
+        <div class="status">Completed</div>
+        <h5>Government Skill Development Initiative — Naan Mudhalvan Scheme</h5>
+        <p>State-backed technical skilling program.</p>
+      </div>
+      <div class="road-item">
+        <div class="status">In progress</div>
+        <h5>Deepening Microsoft Entra ID & Conditional Access expertise</h5>
+        <p>Working toward formal certification aligned to identity and access administration.</p>
+      </div>
+      <div class="road-item">
+        <div class="status">Planned</div>
+        <h5>Microsoft Intune / endpoint administration certification</h5>
+        <p>Formalizing hands-on endpoint management experience into a recognized credential.</p>
+      </div>
+      <div class="road-item">
+        <div class="status">Planned</div>
+        <h5>Security operations specialization</h5>
+        <p>Moving from security exception handling and sign-in investigation toward broader SOC-aligned responsibilities.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p>© 2026 RAVITEJA GUBBALA · BUILT FOR THE LONG TERM</p>
+    <div class="footer-links">
+      <a href="contact.html">Contact</a>
+      <a href="Raviteja_Gubbala_Resume.pdf" download>Résumé</a>
+      <a href="https://linkedin.com/in/ravitejagubbala" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects — Raviteja Gubbala</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand"><span class="badge">RG</span> Raviteja Gubbala</a>
+    <nav class="links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="journey.html" class="nav-link">Journey</a>
+      <a href="experience.html" class="nav-link">Experience</a>
+      <a href="projects.html" class="nav-link active">Projects</a>
+      <a href="journal.html" class="nav-link">Journal</a>
+      <a href="incidents.html" class="nav-link">Incidents</a>
+      <a href="knowledge.html" class="nav-link">Knowledge Base</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn primary" href="Raviteja_Gubbala_Resume.pdf" download>Resume</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="journey.html">Journey</a>
+    <a href="experience.html">Experience</a>
+    <a href="projects.html" class="active">Projects</a>
+    <a href="journal.html">Engineering Journal</a>
+    <a href="incidents.html">Incident Library</a>
+    <a href="knowledge.html">Knowledge Base</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</header>
+
+<div class="page-header">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="index.html">Home</a> / Projects</div>
+    <h1>Representative engineering case studies</h1>
+    <p>Structured the way enterprise IAM and endpoint work actually happens — problem, approach, and outcome.</p>
+  </div>
+</div>
+
+<section class="section-pad">
+  <div class="wrap">
+    <p class="case-note reveal">These case studies describe representative enterprise scenarios drawn from day-to-day IAM and endpoint responsibilities. Employer-specific data, ticket contents, and user information are not disclosed, in line with confidentiality and security practice.</p>
+
+    <div class="case-grid reveal">
+      <div class="case-card">
+        <h4>Reducing manual effort in joiner–mover–leaver access reviews</h4>
+        <div class="stack">Microsoft Entra ID · Active Directory · Access Governance</div>
+        <div class="row"><span class="k">Problem</span><span class="v">Access provisioning and deprovisioning relied on manual checklist steps across Entra ID, AD and M365, increasing the chance of stale access during offboarding.</span></div>
+        <div class="row"><span class="k">Approach</span><span class="v">Standardized the identity lifecycle checklist into a repeatable procedure, mapped every M365 and AD touchpoint per role, and built a review cadence for security groups and distribution lists.</span></div>
+        <div class="row outcome"><span class="k">Outcome</span><span class="v">Faster, more consistent offboarding turnaround and fewer orphaned access grants surfaced in access reviews.</span></div>
+      </div>
+
+      <div class="case-card">
+        <h4>Standardizing endpoint compliance response for enrollment failures</h4>
+        <div class="stack">Microsoft Intune · Windows Autopilot · Endpoint Compliance</div>
+        <div class="row"><span class="k">Problem</span><span class="v">Autopilot and enrollment failures were being triaged inconsistently, leading to repeat escalations and longer device-readiness times.</span></div>
+        <div class="row"><span class="k">Approach</span><span class="v">Documented a triage sequence covering profile assignment, hardware hash registration and compliance policy checks, and shared it through knowledge transfer sessions.</span></div>
+        <div class="row outcome"><span class="k">Outcome</span><span class="v">Shorter time-to-resolution on enrollment tickets and a reusable reference for the wider EUC team.</span></div>
+      </div>
+
+      <div class="case-card">
+        <h4>Tightening response to suspicious sign-in alerts</h4>
+        <div class="stack">Microsoft Entra ID · Conditional Access · Security Operations</div>
+        <div class="row"><span class="k">Problem</span><span class="v">Suspicious sign-in and account-compromise alerts required fast, consistent handoffs between IAM and Information Security to limit exposure.</span></div>
+        <div class="row"><span class="k">Approach</span><span class="v">Defined a clear escalation path for initial containment, evidence gathering, and coordination with Information Security teams during investigation.</span></div>
+        <div class="row outcome"><span class="k">Outcome</span><span class="v">More predictable response times and clearer accountability during account-compromise handling.</span></div>
+      </div>
+
+      <div class="case-card">
+        <h4>Streamlining security exception processing</h4>
+        <div class="stack">Access Governance · ServiceNow · Compliance</div>
+        <div class="row"><span class="k">Problem</span><span class="v">Requests for non-standard software or access exceptions moved slowly without a consistent evaluation and approval trail.</span></div>
+        <div class="row"><span class="k">Approach</span><span class="v">Built a documentation-first intake process aligned to Information Security governance standards, reducing back-and-forth on incomplete requests.</span></div>
+        <div class="row outcome"><span class="k">Outcome</span><span class="v">Cleaner audit trail for exception approvals and fewer requests bounced back for missing information.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p>© 2026 RAVITEJA GUBBALA · BUILT FOR THE LONG TERM</p>
+    <div class="footer-links">
+      <a href="contact.html">Contact</a>
+      <a href="Raviteja_Gubbala_Resume.pdf" download>Résumé</a>
+      <a href="https://linkedin.com/in/ravitejagubbala" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

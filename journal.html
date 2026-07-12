@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engineering Journal — Raviteja Gubbala</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand"><span class="badge">RG</span> Raviteja Gubbala</a>
+    <nav class="links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="journey.html" class="nav-link">Journey</a>
+      <a href="experience.html" class="nav-link">Experience</a>
+      <a href="projects.html" class="nav-link">Projects</a>
+      <a href="journal.html" class="nav-link active">Journal</a>
+      <a href="incidents.html" class="nav-link">Incidents</a>
+      <a href="knowledge.html" class="nav-link">Knowledge Base</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn primary" href="Raviteja_Gubbala_Resume.pdf" download>Resume</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="journey.html">Journey</a>
+    <a href="experience.html">Experience</a>
+    <a href="projects.html">Projects</a>
+    <a href="journal.html" class="active">Engineering Journal</a>
+    <a href="incidents.html">Incident Library</a>
+    <a href="knowledge.html">Knowledge Base</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</header>
+
+<div class="page-header">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="index.html">Home</a> / Engineering Journal</div>
+    <h1>Notes from the field</h1>
+    <p>Short, practical write-ups on the systems I work in daily. Written the way I'd want to read them.</p>
+  </div>
+</div>
+
+<section class="section-pad">
+  <div class="wrap">
+    <div class="journal-grid reveal">
+      <div class="journal-card">
+        <div class="journal-meta"><span>ENTRA ID</span><span>Notes</span></div>
+        <h4>Conditional Access policy evaluation order</h4>
+        <p>Conditional Access policies don't evaluate in the order they're listed. Every enabled policy applying to a sign-in is assessed together, and any single "block" grant control wins regardless of policy order. Report-only policies never block access — they only log what would have happened. Understanding this stops a lot of "why didn't my policy fire" confusion.</p>
+        <span class="journal-tag">Identity</span>
+      </div>
+      <div class="journal-card">
+        <div class="journal-meta"><span>INTUNE</span><span>Notes</span></div>
+        <h4>Pre-provisioning vs. standard Autopilot</h4>
+        <p>Pre-provisioning (white glove) front-loads the heaviest install steps onto IT-owned network and hardware, so the end user's out-of-box experience is short. Standard Autopilot runs the same steps on the user's own network at first sign-in — simpler to configure, but slower for the end user. The choice is a trade-off between IT effort and day-one experience, not a compliance decision.</p>
+        <span class="journal-tag">Endpoint</span>
+      </div>
+      <div class="journal-card">
+        <div class="journal-meta"><span>BITLOCKER</span><span>Notes</span></div>
+        <h4>Where BitLocker recovery keys actually live</h4>
+        <p>On Entra-joined devices, recovery keys escrow to Entra ID by default during encryption. On hybrid-joined devices, escrow depends on Group Policy or Intune configuration pointing to Entra ID, AD, or both. If a user reports a missing recovery key, the first question is always which join type and which escrow target was configured — not whether BitLocker is "broken."</p>
+        <span class="journal-tag">Security</span>
+      </div>
+      <div class="journal-card">
+        <div class="journal-meta"><span>POWERSHELL</span><span>Notes</span></div>
+        <h4>Why Connect-MgGraph replaced AzureAD</h4>
+        <p>The legacy AzureAD and MSOnline modules are on a deprecation path in favor of the Microsoft Graph PowerShell SDK. The mental model shift is scopes, not credentials: every Graph call runs under the permission scopes granted at connection time, so a script failing with "Insufficient privileges" is usually a scope problem, not an identity problem.</p>
+        <span class="journal-tag">Automation</span>
+      </div>
+      <div class="journal-card">
+        <div class="journal-meta"><span>NETWORKING</span><span>Notes</span></div>
+        <h4>Split-tunnel VPN and the tickets it causes</h4>
+        <p>Split-tunnel VPN sends only corporate-bound traffic through the tunnel, which is great for bandwidth and terrible for anyone assuming "connected to VPN" means "all traffic is protected." Most of the printer- and file-share-not-found tickets I see on VPN turn out to be routing scope issues, not authentication failures.</p>
+        <span class="journal-tag">Networking</span>
+      </div>
+      <div class="journal-card">
+        <div class="journal-meta"><span>INCIDENT REVIEW</span><span>Notes</span></div>
+        <h4>Writing a root cause that survives review</h4>
+        <p>A root cause is the earliest point where a different decision would have prevented the incident — not the last thing that broke. "The certificate expired" is a trigger. "Certificate renewal wasn't tracked against an expiry calendar" is a root cause. The difference decides whether the fix actually prevents a repeat.</p>
+        <span class="journal-tag">Process</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p>© 2026 RAVITEJA GUBBALA · BUILT FOR THE LONG TERM</p>
+    <div class="footer-links">
+      <a href="contact.html">Contact</a>
+      <a href="Raviteja_Gubbala_Resume.pdf" download>Résumé</a>
+      <a href="https://linkedin.com/in/ravitejagubbala" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
