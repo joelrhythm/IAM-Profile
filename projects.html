@@ -1,102 +1,156 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Projects — Raviteja Gubbala</title>
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
+export type IncidentPhase =
+  | 'Detect'
+  | 'Contain'
+  | 'Investigate'
+  | 'Eradicate'
+  | 'Secure'
+  | 'Document & Escalate'
 
-<header class="nav">
-  <div class="nav-inner">
-    <a href="index.html" class="brand"><span class="badge">RG</span> Raviteja Gubbala</a>
-    <nav class="links">
-      <a href="index.html" class="nav-link">Home</a>
-      <a href="journey.html" class="nav-link">Journey</a>
-      <a href="experience.html" class="nav-link">Experience</a>
-      <a href="projects.html" class="nav-link active">Projects</a>
-      <a href="journal.html" class="nav-link">Journal</a>
-      <a href="incidents.html" class="nav-link">Incidents</a>
-      <a href="knowledge.html" class="nav-link">Knowledge Base</a>
-      <a href="contact.html" class="nav-link">Contact</a>
-    </nav>
-    <div class="nav-cta">
-      <a class="btn primary" href="Raviteja_Gubbala_Resume.pdf" download>Resume</a>
-      <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
-    </div>
-  </div>
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="index.html">Home</a>
-    <a href="journey.html">Journey</a>
-    <a href="experience.html">Experience</a>
-    <a href="projects.html" class="active">Projects</a>
-    <a href="journal.html">Engineering Journal</a>
-    <a href="incidents.html">Incident Library</a>
-    <a href="knowledge.html">Knowledge Base</a>
-    <a href="contact.html">Contact</a>
-  </div>
-</header>
+export interface IncidentAction {
+  phase: IncidentPhase
+  detail: string
+}
 
-<div class="page-header">
-  <div class="wrap">
-    <div class="breadcrumb"><a href="index.html">Home</a> / Projects</div>
-    <h1>Representative engineering case studies</h1>
-    <p>Structured the way enterprise IAM and endpoint work actually happens — problem, approach, and outcome.</p>
-  </div>
-</div>
+export interface SecurityIncident {
+  slug: string
+  caseNumber: string
+  title: string
+  category: string
+  summary: string
+  timeline: string[]
+  actions: IncidentAction[]
+  skills: string[]
+}
 
-<section class="section-pad">
-  <div class="wrap">
-    <p class="case-note reveal">These case studies describe representative enterprise scenarios drawn from day-to-day IAM and endpoint responsibilities. Employer-specific data, ticket contents, and user information are not disclosed, in line with confidentiality and security practice.</p>
+export const incidentMethodology: IncidentPhase[] = [
+  'Detect',
+  'Contain',
+  'Investigate',
+  'Eradicate',
+  'Secure',
+  'Document & Escalate',
+]
 
-    <div class="case-grid reveal">
-      <div class="case-card">
-        <h4>Reducing manual effort in joiner–mover–leaver access reviews</h4>
-        <div class="stack">Microsoft Entra ID · Active Directory · Access Governance</div>
-        <div class="row"><span class="k">Problem</span><span class="v">Access provisioning and deprovisioning relied on manual checklist steps across Entra ID, AD and M365, increasing the chance of stale access during offboarding.</span></div>
-        <div class="row"><span class="k">Approach</span><span class="v">Standardized the identity lifecycle checklist into a repeatable procedure, mapped every M365 and AD touchpoint per role, and built a review cadence for security groups and distribution lists.</span></div>
-        <div class="row outcome"><span class="k">Outcome</span><span class="v">Faster, more consistent offboarding turnaround and fewer orphaned access grants surfaced in access reviews.</span></div>
-      </div>
+export const securityIncidents: SecurityIncident[] = [
+  {
+    slug: 'phishing-endpoint-compromise',
+    caseNumber: '01',
+    title: 'Phishing-Induced Account & Endpoint Compromise',
+    category: 'Account & Endpoint Compromise',
+    summary:
+      'A user clicked a phishing link, leading to account and endpoint compromise. Response covered session revocation, endpoint isolation and cleanup, and IOC blocking.',
+    timeline: [
+      'Phishing link clicked',
+      'System compromise identified',
+      'Active sessions revoked',
+      'AD account disabled',
+      'Endpoint investigation',
+      'Malware scanning',
+      'IOCs blocked',
+      'Authentication revoked',
+      'Account secured',
+    ],
+    actions: [
+      { phase: 'Contain', detail: 'Revoked active sessions from Microsoft Entra ID.' },
+      { phase: 'Contain', detail: "Disabled the affected user's Active Directory account." },
+      { phase: 'Investigate', detail: 'Took control of the affected PC for investigation and remediation.' },
+      { phase: 'Investigate', detail: 'Scanned the system for malicious executable files and viruses.' },
+      { phase: 'Eradicate', detail: 'Performed deep endpoint cleaning and a full antivirus/security scan.' },
+      { phase: 'Eradicate', detail: 'Blocked the malicious IP address.' },
+      { phase: 'Eradicate', detail: 'Blocked the malicious/associated domain via Microsoft Defender.' },
+      { phase: 'Secure', detail: 'Secured the compromised account and revoked remaining authentications/sessions.' },
+    ],
+    skills: [
+      'Microsoft Entra ID',
+      'Active Directory',
+      'Endpoint Security',
+      'Microsoft Defender',
+      'Antivirus / EDR',
+      'IOC Blocking',
+    ],
+  },
+  {
+    slug: 'personal-device-credential-compromise',
+    caseNumber: '02',
+    title: 'Personal PC & Organization Account Compromise',
+    category: 'Credential Compromise',
+    summary:
+      'An organization account was used on a personal device with stored credentials. A malicious application downloaded to that device led to compromise. Investigation traced sign-in activity, and findings were escalated to Information Security.',
+    timeline: [
+      'Org credentials used on personal PC',
+      'Passwords stored on device',
+      'Malicious application downloaded',
+      'PC compromise',
+      'Entra sign-in log investigation',
+      'IP reputation analysis',
+      'Suspicious activity identified',
+      'Account containment',
+      'Incident report submitted',
+      'Escalated to Infosec',
+    ],
+    actions: [
+      { phase: 'Investigate', detail: 'Investigated Microsoft Entra sign-in logs and authentication history.' },
+      { phase: 'Investigate', detail: 'Reviewed suspicious login activity and traced each login IP address.' },
+      { phase: 'Investigate', detail: 'Cross-checked suspicious IPs against reputation sources such as AbuseIPDB.' },
+      { phase: 'Contain', detail: 'Secured the affected account and blocked suspicious sign-ins.' },
+      { phase: 'Document & Escalate', detail: 'Compiled a detailed incident investigation report.' },
+      { phase: 'Document & Escalate', detail: 'Submitted the final report to Information Security management.' },
+      { phase: 'Document & Escalate', detail: "Drafted an incident notification email for the user's manager." },
+      { phase: 'Document & Escalate', detail: 'Kept suspicious sign-ins blocked pending further Infosec direction.' },
+    ],
+    skills: [
+      'Microsoft Entra ID',
+      'Sign-in Log Analysis',
+      'IP Reputation Analysis',
+      'Threat Investigation',
+      'Account Security',
+      'Incident Documentation',
+      'Infosec Escalation',
+    ],
+  },
+  {
+    slug: 'unauthorized-mailbox-redirection',
+    caseNumber: '03',
+    title: 'Unauthorized Email Redirection Rule',
+    category: 'Email Security Investigation',
+    summary:
+      "A user's mailbox was silently forwarding messages to an external address via an unauthorized rule. Investigation traced the rule back to its source email and removed the redirection.",
+    timeline: [
+      'Email redirection detected',
+      'Sign-ins blocked',
+      'Sessions revoked',
+      'MFA reset',
+      'Sign-in log investigation',
+      'Unauthorized rule discovered',
+      'Initial email identified',
+      'Rule removed',
+      'Malicious email deleted',
+      'Domain/IP blocked',
+      'Account secured',
+    ],
+    actions: [
+      { phase: 'Contain', detail: 'Blocked suspicious sign-ins, revoked active sessions, and performed an MFA reset.' },
+      { phase: 'Investigate', detail: 'Investigated Microsoft Entra sign-in logs and authentication activity.' },
+      { phase: 'Investigate', detail: "Reviewed the user's mailbox configuration and identified an unauthorized redirection rule." },
+      { phase: 'Investigate', detail: 'Traced the rule back to the initial email that triggered the compromise.' },
+      { phase: 'Eradicate', detail: 'Deleted the unauthorized redirection rule and the suspicious/initial email.' },
+      { phase: 'Eradicate', detail: 'Blocked the associated malicious domain and IP address via Microsoft Defender.' },
+      { phase: 'Secure', detail: 'Secured the affected account.' },
+    ],
+    skills: [
+      'Email Security',
+      'Microsoft Entra ID',
+      'Mailbox Rule Investigation',
+      'MFA Remediation',
+      'Microsoft Defender',
+      'IOC Blocking',
+    ],
+  },
+]
 
-      <div class="case-card">
-        <h4>Standardizing endpoint compliance response for enrollment failures</h4>
-        <div class="stack">Microsoft Intune · Windows Autopilot · Endpoint Compliance</div>
-        <div class="row"><span class="k">Problem</span><span class="v">Autopilot and enrollment failures were being triaged inconsistently, leading to repeat escalations and longer device-readiness times.</span></div>
-        <div class="row"><span class="k">Approach</span><span class="v">Documented a triage sequence covering profile assignment, hardware hash registration and compliance policy checks, and shared it through knowledge transfer sessions.</span></div>
-        <div class="row outcome"><span class="k">Outcome</span><span class="v">Shorter time-to-resolution on enrollment tickets and a reusable reference for the wider EUC team.</span></div>
-      </div>
-
-      <div class="case-card">
-        <h4>Tightening response to suspicious sign-in alerts</h4>
-        <div class="stack">Microsoft Entra ID · Conditional Access · Security Operations</div>
-        <div class="row"><span class="k">Problem</span><span class="v">Suspicious sign-in and account-compromise alerts required fast, consistent handoffs between IAM and Information Security to limit exposure.</span></div>
-        <div class="row"><span class="k">Approach</span><span class="v">Defined a clear escalation path for initial containment, evidence gathering, and coordination with Information Security teams during investigation.</span></div>
-        <div class="row outcome"><span class="k">Outcome</span><span class="v">More predictable response times and clearer accountability during account-compromise handling.</span></div>
-      </div>
-
-      <div class="case-card">
-        <h4>Streamlining security exception processing</h4>
-        <div class="stack">Access Governance · ServiceNow · Compliance</div>
-        <div class="row"><span class="k">Problem</span><span class="v">Requests for non-standard software or access exceptions moved slowly without a consistent evaluation and approval trail.</span></div>
-        <div class="row"><span class="k">Approach</span><span class="v">Built a documentation-first intake process aligned to Information Security governance standards, reducing back-and-forth on incomplete requests.</span></div>
-        <div class="row outcome"><span class="k">Outcome</span><span class="v">Cleaner audit trail for exception approvals and fewer requests bounced back for missing information.</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap footer-inner">
-    <p>© 2026 RAVITEJA GUBBALA · BUILT FOR THE LONG TERM</p>
-    <div class="footer-links">
-      <a href="contact.html">Contact</a>
-      <a href="Raviteja_Gubbala_Resume.pdf" download>Résumé</a>
-      <a href="https://linkedin.com/in/ravitejagubbala" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-  </div>
-</footer>
-
-<script src="script.js"></script>
-</body>
-</html>
+export const incidentSummaryStats = [
+  { label: 'Security incidents handled', value: '3' },
+  { label: 'Account & identity security', value: 'Entra ID, AD, MFA' },
+  { label: 'Endpoint investigation', value: 'Isolation & cleanup' },
+  { label: 'Email security investigation', value: 'Mailbox rule tracing' },
+]
