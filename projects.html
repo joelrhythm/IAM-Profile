@@ -1,156 +1,432 @@
-export type IncidentPhase =
-  | 'Detect'
-  | 'Contain'
-  | 'Investigate'
-  | 'Eradicate'
-  | 'Secure'
-  | 'Document & Escalate'
+import { useState } from "react";
+import {
+  ShieldAlert,
+  ShieldCheck,
+  Search,
+  Lock,
+  Bug,
+  FileText,
+  ChevronDown,
+  ChevronUp,
+  ArrowRight,
+  Monitor,
+  Mail,
+  KeyRound,
+  Network,
+  AlertTriangle,
+  CheckCircle2,
+} from "lucide-react";
 
-export interface IncidentAction {
-  phase: IncidentPhase
-  detail: string
+import {
+  securityIncidents,
+  incidentMethodology,
+  incidentSummaryStats,
+  type IncidentPhase,
+  type SecurityIncident,
+} from "./incidentData";
+
+const phaseIcons: Record<IncidentPhase, React.ElementType> = {
+  Detect: Search,
+  Contain: Lock,
+  Investigate: Search,
+  Eradicate: Bug,
+  Secure: ShieldCheck,
+  "Document & Escalate": FileText,
+};
+
+const phaseStyles: Record<IncidentPhase, string> = {
+  Detect: "text-cyan-400 bg-cyan-400/10 border-cyan-400/20",
+  Contain: "text-amber-400 bg-amber-400/10 border-amber-400/20",
+  Investigate: "text-purple-400 bg-purple-400/10 border-purple-400/20",
+  Eradicate: "text-red-400 bg-red-400/10 border-red-400/20",
+  Secure: "text-emerald-400 bg-emerald-400/10 border-emerald-400/20",
+  "Document & Escalate":
+    "text-blue-400 bg-blue-400/10 border-blue-400/20",
+};
+
+function getIncidentIcon(category: string) {
+  if (category.toLowerCase().includes("email")) return Mail;
+  if (category.toLowerCase().includes("endpoint")) return Monitor;
+  return KeyRound;
 }
 
-export interface SecurityIncident {
-  slug: string
-  caseNumber: string
-  title: string
-  category: string
-  summary: string
-  timeline: string[]
-  actions: IncidentAction[]
-  skills: string[]
+function IncidentCard({
+  incident,
+}: {
+  incident: SecurityIncident;
+}) {
+  const [expanded, setExpanded] = useState(false);
+
+  const IncidentIcon = getIncidentIcon(incident.category);
+
+  return (
+    <article
+      className={`
+        group relative overflow-hidden rounded-3xl
+        border border-slate-800
+        bg-slate-950/80
+        transition-all duration-500
+        hover:border-cyan-400/30
+        hover:shadow-[0_0_50px_rgba(34,211,238,0.06)]
+        ${expanded ? "border-cyan-400/30" : ""}
+      `}
+    >
+      {/* Top glow */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+
+      {/* Header */}
+      <button
+        type="button"
+        onClick={() => setExpanded(!expanded)}
+        className="w-full p-6 text-left md:p-8"
+        aria-expanded={expanded}
+      >
+        <div className="flex items-start gap-5">
+          {/* Case icon */}
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-cyan-400/20 bg-cyan-400/5">
+            <IncidentIcon className="h-7 w-7 text-cyan-400" />
+          </div>
+
+          <div className="min-w-0 flex-1">
+            {/* Case number + category */}
+            <div className="mb-3 flex flex-wrap items-center gap-2">
+              <span className="font-mono text-xs font-bold tracking-wider text-cyan-400">
+                CASE {incident.caseNumber}
+              </span>
+
+              <span className="rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-[11px] text-slate-400">
+                {incident.category}
+              </span>
+            </div>
+
+            <h3 className="text-xl font-bold text-white transition-colors group-hover:text-cyan-300 md:text-2xl">
+              {incident.title}
+            </h3>
+
+            <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-400">
+              {incident.summary}
+            </p>
+          </div>
+
+          {/* Expand */}
+          <div className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-800 text-slate-500 transition-all group-hover:border-cyan-400/30 group-hover:text-cyan-400 sm:flex">
+            {expanded ? (
+              <ChevronUp className="h-5 w-5" />
+            ) : (
+              <ChevronDown className="h-5 w-5" />
+            )}
+          </div>
+        </div>
+      </button>
+
+      {/* Expandable content */}
+      <div
+        className={`grid transition-all duration-500 ease-in-out ${
+          expanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <div className="border-t border-slate-800 px-6 pb-8 pt-8 md:px-8">
+            {/* Timeline */}
+            <div>
+              <div className="mb-6 flex items-center gap-3">
+                <Network className="h-5 w-5 text-cyan-400" />
+
+                <h4 className="font-semibold text-white">
+                  Incident Timeline
+                </h4>
+              </div>
+
+              <div className="overflow-x-auto pb-5">
+                <div className="flex min-w-max items-start">
+                  {incident.timeline.map((event, index) => (
+                    <div key={`${event}-${index}`} className="flex items-start">
+                      <div className="w-36 text-center">
+                        <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-full border border-cyan-400/30 bg-cyan-400/10 font-mono text-[10px] font-bold text-cyan-400">
+                          {String(index + 1).padStart(2, "0")}
+                        </div>
+
+                        <p className="mt-3 text-xs leading-5 text-slate-400">
+                          {event}
+                        </p>
+                      </div>
+
+                      {index < incident.timeline.length - 1 && (
+                        <div className="mt-[18px] h-px w-8 bg-gradient-to-r from-cyan-400/40 to-slate-700" />
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Response Actions */}
+            <div className="mt-10">
+              <div className="mb-6 flex items-center gap-3">
+                <ShieldAlert className="h-5 w-5 text-cyan-400" />
+
+                <h4 className="font-semibold text-white">
+                  Investigation & Response
+                </h4>
+              </div>
+
+              <div className="space-y-3">
+                {incident.actions.map((action, index) => {
+                  const Icon = phaseIcons[action.phase];
+
+                  return (
+                    <div
+                      key={`${action.phase}-${index}`}
+                      className="flex gap-4 rounded-2xl border border-slate-800 bg-slate-900/40 p-4 transition-colors hover:border-slate-700"
+                    >
+                      <div
+                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${phaseStyles[action.phase]}`}
+                      >
+                        <Icon className="h-4 w-4" />
+                      </div>
+
+                      <div>
+                        <div
+                          className={`mb-1 text-[10px] font-bold uppercase tracking-[0.15em] ${
+                            phaseStyles[action.phase].split(" ")[0]
+                          }`}
+                        >
+                          {action.phase}
+                        </div>
+
+                        <p className="text-sm leading-6 text-slate-300">
+                          {action.detail}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Skills */}
+            <div className="mt-10">
+              <div className="mb-5 flex items-center gap-3">
+                <KeyRound className="h-5 w-5 text-cyan-400" />
+
+                <h4 className="font-semibold text-white">
+                  Skills & Technologies
+                </h4>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                {incident.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-lg border border-cyan-400/10 bg-cyan-400/5 px-3 py-2 text-xs font-medium text-cyan-300"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Completion */}
+            <div className="mt-8 flex items-center gap-3 rounded-xl border border-emerald-400/10 bg-emerald-400/5 p-4">
+              <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-400" />
+
+              <span className="text-sm text-slate-300">
+                Incident response actions completed and affected security
+                controls addressed.
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
 }
 
-export const incidentMethodology: IncidentPhase[] = [
-  'Detect',
-  'Contain',
-  'Investigate',
-  'Eradicate',
-  'Secure',
-  'Document & Escalate',
-]
+export default function CybersecurityIncidentResponse() {
+  return (
+    <section
+      id="cybersecurity-incident-response"
+      className="relative overflow-hidden bg-[#020617] py-24 text-white md:py-32"
+    >
+      {/* Background */}
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute left-1/2 top-0 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-cyan-500/[0.04] blur-3xl" />
 
-export const securityIncidents: SecurityIncident[] = [
-  {
-    slug: 'phishing-endpoint-compromise',
-    caseNumber: '01',
-    title: 'Phishing-Induced Account & Endpoint Compromise',
-    category: 'Account & Endpoint Compromise',
-    summary:
-      'A user clicked a phishing link, leading to account and endpoint compromise. Response covered session revocation, endpoint isolation and cleanup, and IOC blocking.',
-    timeline: [
-      'Phishing link clicked',
-      'System compromise identified',
-      'Active sessions revoked',
-      'AD account disabled',
-      'Endpoint investigation',
-      'Malware scanning',
-      'IOCs blocked',
-      'Authentication revoked',
-      'Account secured',
-    ],
-    actions: [
-      { phase: 'Contain', detail: 'Revoked active sessions from Microsoft Entra ID.' },
-      { phase: 'Contain', detail: "Disabled the affected user's Active Directory account." },
-      { phase: 'Investigate', detail: 'Took control of the affected PC for investigation and remediation.' },
-      { phase: 'Investigate', detail: 'Scanned the system for malicious executable files and viruses.' },
-      { phase: 'Eradicate', detail: 'Performed deep endpoint cleaning and a full antivirus/security scan.' },
-      { phase: 'Eradicate', detail: 'Blocked the malicious IP address.' },
-      { phase: 'Eradicate', detail: 'Blocked the malicious/associated domain via Microsoft Defender.' },
-      { phase: 'Secure', detail: 'Secured the compromised account and revoked remaining authentications/sessions.' },
-    ],
-    skills: [
-      'Microsoft Entra ID',
-      'Active Directory',
-      'Endpoint Security',
-      'Microsoft Defender',
-      'Antivirus / EDR',
-      'IOC Blocking',
-    ],
-  },
-  {
-    slug: 'personal-device-credential-compromise',
-    caseNumber: '02',
-    title: 'Personal PC & Organization Account Compromise',
-    category: 'Credential Compromise',
-    summary:
-      'An organization account was used on a personal device with stored credentials. A malicious application downloaded to that device led to compromise. Investigation traced sign-in activity, and findings were escalated to Information Security.',
-    timeline: [
-      'Org credentials used on personal PC',
-      'Passwords stored on device',
-      'Malicious application downloaded',
-      'PC compromise',
-      'Entra sign-in log investigation',
-      'IP reputation analysis',
-      'Suspicious activity identified',
-      'Account containment',
-      'Incident report submitted',
-      'Escalated to Infosec',
-    ],
-    actions: [
-      { phase: 'Investigate', detail: 'Investigated Microsoft Entra sign-in logs and authentication history.' },
-      { phase: 'Investigate', detail: 'Reviewed suspicious login activity and traced each login IP address.' },
-      { phase: 'Investigate', detail: 'Cross-checked suspicious IPs against reputation sources such as AbuseIPDB.' },
-      { phase: 'Contain', detail: 'Secured the affected account and blocked suspicious sign-ins.' },
-      { phase: 'Document & Escalate', detail: 'Compiled a detailed incident investigation report.' },
-      { phase: 'Document & Escalate', detail: 'Submitted the final report to Information Security management.' },
-      { phase: 'Document & Escalate', detail: "Drafted an incident notification email for the user's manager." },
-      { phase: 'Document & Escalate', detail: 'Kept suspicious sign-ins blocked pending further Infosec direction.' },
-    ],
-    skills: [
-      'Microsoft Entra ID',
-      'Sign-in Log Analysis',
-      'IP Reputation Analysis',
-      'Threat Investigation',
-      'Account Security',
-      'Incident Documentation',
-      'Infosec Escalation',
-    ],
-  },
-  {
-    slug: 'unauthorized-mailbox-redirection',
-    caseNumber: '03',
-    title: 'Unauthorized Email Redirection Rule',
-    category: 'Email Security Investigation',
-    summary:
-      "A user's mailbox was silently forwarding messages to an external address via an unauthorized rule. Investigation traced the rule back to its source email and removed the redirection.",
-    timeline: [
-      'Email redirection detected',
-      'Sign-ins blocked',
-      'Sessions revoked',
-      'MFA reset',
-      'Sign-in log investigation',
-      'Unauthorized rule discovered',
-      'Initial email identified',
-      'Rule removed',
-      'Malicious email deleted',
-      'Domain/IP blocked',
-      'Account secured',
-    ],
-    actions: [
-      { phase: 'Contain', detail: 'Blocked suspicious sign-ins, revoked active sessions, and performed an MFA reset.' },
-      { phase: 'Investigate', detail: 'Investigated Microsoft Entra sign-in logs and authentication activity.' },
-      { phase: 'Investigate', detail: "Reviewed the user's mailbox configuration and identified an unauthorized redirection rule." },
-      { phase: 'Investigate', detail: 'Traced the rule back to the initial email that triggered the compromise.' },
-      { phase: 'Eradicate', detail: 'Deleted the unauthorized redirection rule and the suspicious/initial email.' },
-      { phase: 'Eradicate', detail: 'Blocked the associated malicious domain and IP address via Microsoft Defender.' },
-      { phase: 'Secure', detail: 'Secured the affected account.' },
-    ],
-    skills: [
-      'Email Security',
-      'Microsoft Entra ID',
-      'Mailbox Rule Investigation',
-      'MFA Remediation',
-      'Microsoft Defender',
-      'IOC Blocking',
-    ],
-  },
-]
+        <div className="absolute inset-0 opacity-[0.025] [background-image:linear-gradient(rgba(255,255,255,.5)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.5)_1px,transparent_1px)] [background-size:50px_50px]" />
+      </div>
 
-export const incidentSummaryStats = [
-  { label: 'Security incidents handled', value: '3' },
-  { label: 'Account & identity security', value: 'Entra ID, AD, MFA' },
-  { label: 'Endpoint investigation', value: 'Isolation & cleanup' },
-  { label: 'Email security investigation', value: 'Mailbox rule tracing' },
-]
+      <div className="relative mx-auto max-w-7xl px-6 md:px-8">
+        {/* HERO */}
+        <div className="mx-auto max-w-4xl text-center">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/5 px-4 py-2 font-mono text-[11px] font-semibold tracking-[0.15em] text-cyan-400">
+            <ShieldCheck className="h-4 w-4" />
+            SECURITY OPERATIONS
+          </div>
+
+          <h1 className="text-4xl font-black tracking-tight md:text-6xl">
+            Cybersecurity Incident
+            <span className="block bg-gradient-to-r from-cyan-300 via-cyan-400 to-blue-500 bg-clip-text text-transparent">
+              Response Case Studies
+            </span>
+          </h1>
+
+          <p className="mx-auto mt-6 max-w-3xl text-base leading-7 text-slate-400 md:text-lg">
+            Practical experience investigating, containing, and remediating
+            account, endpoint, identity, and email security incidents.
+          </p>
+        </div>
+
+        {/* SUMMARY STATS */}
+        <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {incidentSummaryStats.map((stat) => (
+            <div
+              key={stat.label}
+              className="group rounded-2xl border border-slate-800 bg-slate-950/60 p-6 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/20"
+            >
+              <div className="font-mono text-xl font-bold text-cyan-400">
+                {stat.value}
+              </div>
+
+              <p className="mt-2 text-xs uppercase tracking-wider text-slate-500">
+                {stat.label}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* METHODOLOGY */}
+        <div className="mt-24">
+          <div className="mb-8">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">
+              Response Framework
+            </span>
+
+            <h2 className="mt-3 text-3xl font-bold md:text-4xl">
+              Incident Response Methodology
+            </h2>
+
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-500">
+              A structured approach used to identify, contain, investigate,
+              remediate, secure, and document security incidents.
+            </p>
+          </div>
+
+          <div className="grid gap-3 md:grid-cols-6">
+            {incidentMethodology.map((phase, index) => {
+              const Icon = phaseIcons[phase];
+
+              return (
+                <div
+                  key={phase}
+                  className="group relative rounded-2xl border border-slate-800 bg-slate-950/70 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/30"
+                >
+                  <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/5 text-cyan-400">
+                    <Icon className="h-5 w-5" />
+                  </div>
+
+                  <span className="font-mono text-[10px] text-slate-700">
+                    0{index + 1}
+                  </span>
+
+                  <p className="mt-1 text-sm font-semibold text-slate-200">
+                    {phase}
+                  </p>
+
+                  {index < incidentMethodology.length - 1 && (
+                    <ArrowRight className="absolute -right-4 top-9 z-10 hidden h-4 w-4 text-slate-700 md:block" />
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* INCIDENT CASES */}
+        <div className="mt-24">
+          <div className="mb-8 flex items-end justify-between gap-5">
+            <div>
+              <span className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">
+                Case Files
+              </span>
+
+              <h2 className="mt-3 text-3xl font-bold md:text-4xl">
+                Real-World Incidents
+              </h2>
+
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-500">
+                Three security incidents involving identity, endpoint, and
+                email security investigations.
+              </p>
+            </div>
+
+            <div className="hidden items-center gap-2 rounded-full border border-slate-800 bg-slate-950 px-4 py-2 text-xs text-slate-500 md:flex">
+              <AlertTriangle className="h-3.5 w-3.5 text-cyan-400" />
+              Sensitive information anonymized
+            </div>
+          </div>
+
+          <div className="space-y-5">
+            {securityIncidents.map((incident) => (
+              <IncidentCard
+                key={incident.slug}
+                incident={incident}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* TECHNOLOGIES */}
+        <div className="mt-24">
+          <div className="mb-8">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">
+              Technology Stack
+            </span>
+
+            <h2 className="mt-3 text-3xl font-bold">
+              Security Tools & Technologies
+            </h2>
+          </div>
+
+          <div className="flex flex-wrap gap-3">
+            {[
+              "Microsoft Entra ID",
+              "Active Directory",
+              "Microsoft Defender",
+              "Endpoint Security",
+              "Antivirus / EDR",
+              "Entra Sign-in Logs",
+              "AbuseIPDB",
+              "MFA",
+              "Email Security",
+              "IAM",
+              "Threat Intelligence",
+            ].map((technology) => (
+              <div
+                key={technology}
+                className="rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-3 text-sm text-slate-300 transition-all duration-300 hover:border-cyan-400/30 hover:bg-cyan-400/5 hover:text-cyan-300"
+              >
+                {technology}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* FINAL STATEMENT */}
+        <div className="mt-20 rounded-3xl border border-cyan-400/10 bg-gradient-to-br from-cyan-400/[0.06] to-blue-500/[0.02] p-8 text-center md:p-12">
+          <ShieldCheck className="mx-auto h-8 w-8 text-cyan-400" />
+
+          <h3 className="mt-5 text-xl font-bold text-white md:text-2xl">
+            Hands-on Incident Response Experience
+          </h3>
+
+          <p className="mx-auto mt-4 max-w-3xl text-sm leading-7 text-slate-400">
+            These cases demonstrate practical experience across identity
+            security, endpoint investigation, email security, authentication
+            containment, IOC blocking, remediation, incident documentation,
+            and Information Security escalation.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
